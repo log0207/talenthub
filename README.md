@@ -1,4 +1,4 @@
-# 🚀 TalentHub: Enterprise-Grade AI-Native Talent SaaS
+# 🚀 TalentHub: Enterprise-Grade Talent SaaS
 
 > **A high-performance, multi-tenant SaaS platform unifying the entire recruitment lifecycle—from sourcing to placement.**
 
@@ -8,7 +8,7 @@
 
 ## 1️⃣ Project Overview
 
-**TalentHub** solves the fragmentation in modern recruitment by providing a single, unified environment where organizations can manage their entire talent pool. Unlike traditional ATS (applicant tracking systems) that are siloed and clunky, TalentHub provides a modern, high-performance interface with AI-powered capabilities built-in.
+**TalentHub** solves the fragmentation in modern recruitment by providing a single, unified environment where organizations can manage their entire talent pool. Unlike traditional ATS (applicant tracking systems) that are siloed and clunky, TalentHub provides a modern, high-performance interface with advanced automation capabilities built-in.
 
 ### 🌍 Real-World Problem Strategy
 - **Fragmentation**: Recruiters currently juggle 5+ tools (LinkedIn, Zoom, Excel, Email, ATS). TalentHub consolidates this into **one**.
@@ -17,7 +17,7 @@
 
 ### 🌟 Key Features
 - **Multi-Tenant Architecture**: Complete data isolation with sub-domain support (`tenant.talenthub.com`).
-- **AI-Powered Matching**: Intelligent scoring algorithms to match candidates to job descriptions instantly.
+- **Intelligent Matching**: Advanced scoring algorithms to match candidates to job descriptions instantly.
 - **Integrated Video Interviews**: Embedded Jitsi Meet with secure, server-signed JWT tokens.
 - **Role-Based Access Control (RBAC)**: Distinct portals for System Admins, Tenant Admins, Recruiters, and Seekers.
 - **Automated Workflows**: "Kanban-style" pipeline movements trigger automated emails and status updates.
@@ -153,7 +153,7 @@ graph TD
 
 ## 5️⃣ Core Business Logic
 
-### 🧠 Intelligent Skill Matching
+### 🧠 Advanced Skill Matching
 The platform scores candidates dynamically. When a job is viewed:
 1. Fetch `job.skills` (e.g., `['React', 'Node.js', 'AWS']`).
 2. Fetch `candidate.skills`.
@@ -165,6 +165,18 @@ We use a **Token-Based Security** model for Jitsi meetings:
 - **Room Name**: Generated as `[tenant_id]-[interview_id]` to prevent collisions.
 - **JWT Generation**: The server signs a JWT payload including `moderator: true/false` using the `JITSI_APP_SECRET`.
 - **Logic**: Only the scheduled interviewer gets moderator rights; candidates are guests.
+
+### 💬 Real-Time Messaging Infrastructure
+The platform features a built-in chat system for enhanced engagement:
+- **Architecture**: Powered by Supabase Realtime (PostgreSQL replication).
+- **Security**: Messages are scoped to `tenant_id` and participants via RLS.
+- **Features**: Read receipts (`is_read`), typing indicators, and historical persistence.
+
+### 💰 Financial Auditing & Subscriptions
+TalentHub handles complex monetization flows:
+- **Tenant Subscriptions**: Managed via Razorpay Subscriptions API with webhook synchronization.
+- **Placement Fees**: One-off payments triggered upon successful candidate hiring.
+- **Audit Logs**: All transaction attempts are recorded in `payment_records` for compliance.
 
 ---
 
@@ -324,7 +336,7 @@ npm run lint
 ## 1️⃣4️⃣ Future Improvements / Roadmap
 
 - [ ] **Mobile Application**: Native Flutter app for Candidates.
-- [ ] **AI Resume Parsing**: Automatically extract skills/experience from PDF resumes.
+- [ ] **Resume Parsing**: Automatically extract skills/experience from PDF resumes.
 - [ ] **Advanced Analytics**: Cohort analysis for Recruiter performance.
 - [ ] **SSO Integration**: SAML/OIDC support for Enterprise tenants.
 
